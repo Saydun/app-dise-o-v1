@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-01T00:00:00Z",
+  "title": "Design System: FILO",
+  "extensions": {
+    "colorMeta": {
+      "lima": {
+        "role": "primary",
+        "displayName": "Lima de precisión",
+        "canonical": "oklch(0.901 0.188 122)",
+        "tonalRamp": ["#1f2607", "#3a470d", "#53760e", "#6f9b1a", "#8fbf2e", "#aad93f", "#caf14f", "#dcf77f", "#ecfcb3"]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "oklch(0.24 0.012 255)",
+        "tonalRamp": ["#111315", "#1b2025", "#2e3134", "#4f5359", "#686c71", "#9aa0a6", "#c8cdd2", "#dcdee1", "#f4f6f8"]
+      },
+      "bg-light": {
+        "role": "neutral",
+        "displayName": "Lienzo claro",
+        "canonical": "oklch(0.987 0.002 250)"
+      },
+      "bg-dark": {
+        "role": "neutral",
+        "displayName": "Lienzo oscuro",
+        "canonical": "oklch(0.185 0.006 255)"
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Fraunces)", "purpose": "Titulares de página, estados vacíos y wordmark. Nunca en controles." },
+      "body": { "displayName": "Body (Inter)", "purpose": "Toda la UI: botones, etiquetas, cuerpo, datos." },
+      "mono": { "displayName": "Mono (JetBrains Mono)", "purpose": "Valores técnicos copiables: HEX, px, dpi, snippets." }
+    },
+    "shadows": [
+      { "name": "pop", "value": "0 6px 20px -6px rgb(20 24 14 / 0.18), 0 2px 6px -2px rgb(20 24 14 / 0.10)", "purpose": "Lo que de verdad flota: command palette, drawer, skip-link. En oscuro la profundidad es tonal." }
+    ],
+    "motion": [
+      { "name": "ease-out-quart", "value": "cubic-bezier(0.25, 1, 0.5, 1)", "purpose": "Easing por defecto de transiciones de estado." },
+      { "name": "dur", "value": "180ms", "purpose": "Duración estándar; 120ms para microconfirmaciones." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de una vista. La lima se usa con avaricia.",
+      "html": "<button class=\"ds-btn-primary\">Regenerar</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border:none;border-radius:9px;background:var(--accent);color:var(--on-accent);font:500 0.8125rem Inter,system-ui,sans-serif;cursor:pointer;transition:filter .15s,transform .15s}.ds-btn-primary:hover{filter:brightness(.96)}.ds-btn-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "El grueso de los botones de una herramienta densa.",
+      "html": "<button class=\"ds-btn-secondary\">Exportar</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--ink);font:500 0.8125rem Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .15s}.ds-btn-secondary:hover{background:var(--surface-2)}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de texto; los valores numéricos/de color usan la mono.",
+      "html": "<input class=\"ds-input\" value=\"#c6f24e\" />",
+      "css": ".ds-input{height:36px;width:100%;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink);font:0.8125rem 'JetBrains Mono',ui-monospace,monospace;transition:border-color .15s}.ds-input:hover{border-color:var(--border-strong)}.ds-input:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-color:var(--accent-ink)}"
+    },
+    {
+      "name": "Nav Item (active)",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Item de navegación activo: tinte de fondo + texto acento, sin barra lateral.",
+      "html": "<a class=\"ds-nav-active\">Color</a>",
+      "css": ".ds-nav-active{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:9px;background:color-mix(in oklch, var(--accent) 16%, var(--bg));color:var(--accent-ink);font:500 0.8125rem Inter,system-ui,sans-serif;text-decoration:none}"
+    },
+    {
+      "name": "Copyable value",
+      "kind": "custom",
+      "refersTo": "copyable",
+      "description": "El gesto estrella: cualquier valor se copia a un clic con confirmación.",
+      "html": "<button class=\"ds-copyable\"><span>oklch(0.9 0.19 122)</span></button>",
+      "css": ".ds-copyable{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink);font:0.8125rem 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;transition:border-color .15s,background-color .15s}.ds-copyable:hover{border-color:var(--border-strong);background:var(--surface-2)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El banco de trabajo neutro",
+    "overview": "FILO es la mesa de un taller, no el escaparate. La interfaz desaparece para que los colores y resultados del usuario sean lo único que grita en pantalla. El carácter vive en el craft (acento lima escaso, Fraunces en titulares, valores en mono, microtransiciones), nunca en decoración.",
+    "keyCharacteristics": [
+      "Neutro casi acromático como lienzo; el color lo pone el usuario.",
+      "Un solo acento lima en acciones, selección y estado, nunca decoración.",
+      "Claro por defecto, oscuro de primera, ambos con contraste verificado.",
+      "Tres voces: display (Fraunces), sans (Inter), mono (JetBrains Mono).",
+      "Velocidad: copiar a un clic, command palette, transiciones que comunican estado."
+    ],
+    "rules": [
+      { "name": "La Regla del Acento Tacaño", "body": "La lima aparece en ≤10% de cualquier pantalla. Su escasez la hace legible como accionable o seleccionado.", "section": "colors" },
+      { "name": "La Regla del Lienzo Mudo", "body": "Ningún neutro de la UI lleva croma apreciable; el color es del usuario.", "section": "colors" },
+      { "name": "La Regla del Display que no Toca Controles", "body": "Fraunces jamás aparece en un control; en la UI manda Inter.", "section": "typography" },
+      { "name": "La Regla Plano-por-Defecto", "body": "Las superficies están planas en reposo; la elevación solo responde a estado o a overlays reales.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do mantener el lienzo neutro y casi acromático.",
+      "Do usar la lima solo en acción primaria, selección y estado (≤10%).",
+      "Do poner tinta oscura sobre la lima y usar accent-ink cuando la lima sea texto sobre claro.",
+      "Do verificar contraste en claro y oscuro; cuerpo en AAA, todo texto ≥4.5:1.",
+      "Do reservar Fraunces para titulares; Inter en la UI; valores en mono."
+    ],
+    "donts": [
+      "Don't parecer una web de utilidades genérica con anuncios y cards clónicas.",
+      "Don't caer en el SaaS azul corporativo con hero-metric y eyebrows.",
+      "Don't sobrecargar de color: la UI no compite con las paletas del usuario.",
+      "Don't poner texto blanco sobre la lima ni lima brillante como texto sobre claro.",
+      "Don't usar fondos crema/beige; el neutro es acromático o un pelo frío."
+    ]
+  }
+}

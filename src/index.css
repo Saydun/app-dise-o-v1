@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  FILO design tokens — "El banco de trabajo neutro".
+  Two layers: brand primitives + semantic tokens swapped per [data-theme].
+  Canvas is near-achromatic (a hair cool, never warm/cream) so the user's
+  own colors are the only thing that reads as colored on screen.
+  Accent is a single lima/chartreuse, anchored on #c6f24e.
+*/
+:root {
+  /* Brand primitive: the lima. Bright fill value, constant across themes. */
+  --lima: oklch(0.901 0.188 122);
+
+  /* Motion */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+}
+
+/* ---------- Light theme (default) ---------- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: oklch(0.987 0.002 250);
+  --surface: oklch(0.972 0.003 250);
+  --surface-2: oklch(0.948 0.004 250);
+
+  --ink: oklch(0.24 0.012 255); /* ~13:1 on bg */
+  --ink-soft: oklch(0.44 0.011 255); /* ~6.5:1 on bg */
+  --ink-faint: oklch(0.53 0.009 255); /* ~4.7:1 on bg, ok for placeholders */
+
+  --border: oklch(0.9 0.004 255);
+  --border-strong: oklch(0.82 0.005 255);
+
+  --accent: var(--lima);
+  /* accent as text/icon/border on the page bg: darkened so it clears 4.5:1 */
+  --accent-ink: oklch(0.52 0.13 128); /* ~4.6:1 on bg */
+  --accent-wash: color-mix(in oklch, var(--lima) 16%, var(--bg));
+  --on-accent: oklch(0.23 0.02 128); /* dark ink on the bright lima fill */
+
+  --ring: var(--accent-ink);
+  --shadow-tint: 20 24 14;
+
+  /* Semantic states, darkened for light bg so even small text clears 4.5:1. */
+  --success: oklch(0.52 0.15 150);
+  --warning: oklch(0.56 0.13 70);
+  --error: oklch(0.53 0.21 25);
+  --info: oklch(0.54 0.14 240);
+}
+
+/* ---------- Dark theme ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: oklch(0.185 0.006 255);
+  --surface: oklch(0.221 0.007 255);
+  --surface-2: oklch(0.262 0.008 255);
+
+  --ink: oklch(0.95 0.004 255);
+  --ink-soft: oklch(0.74 0.006 255);
+  --ink-faint: oklch(0.62 0.007 255); /* ~4.6:1 on bg */
+
+  --border: oklch(0.31 0.008 255);
+  --border-strong: oklch(0.4 0.01 255);
+
+  --accent: var(--lima);
+  /* on dark, the bright lima already clears contrast as text/icon */
+  --accent-ink: oklch(0.88 0.17 122);
+  --accent-wash: color-mix(in oklch, var(--lima) 18%, var(--bg));
+  --on-accent: oklch(0.23 0.02 128);
+
+  --ring: var(--accent);
+  --shadow-tint: 0 0 0;
+
+  /* Semantic states, lifted for dark bg. */
+  --success: oklch(0.74 0.15 150);
+  --warning: oklch(0.82 0.15 80);
+  --error: oklch(0.68 0.2 24);
+  --info: oklch(0.72 0.13 235);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv05' 1, 'ss01' 1;
+  }
+
+  /* Dark text on light reads lighter; bump body weight a notch on dark. */
+  [data-theme='dark'] body {
+    font-weight: 360;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Numeric / value text aligns and reads as instrument-grade. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Keyboard-only focus ring. Mouse/touch stay clean. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--accent-wash);
+    color: var(--ink);
+  }
+
+  ::placeholder {
+    color: var(--ink-faint);
+    opacity: 1;
+  }
+
+  /* Thin, neutral scrollbars (no reinvented controls, just toned down). */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border: 3px solid var(--bg);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  /* The signature gesture: a value you can copy in one click. */
+  .value {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Range slider: lima thumb on a neutral track, with a focus ring. */
+  .filo-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--border-strong);
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-out-quart);
+  }
+  .filo-range::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+  .filo-range::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--border-strong);
+    cursor: pointer;
+  }
+  .filo-range:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  /* Rendered-Markdown preview styling (injected HTML). */
+  .prose-filo {
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .prose-filo h1,
+  .prose-filo h2,
+  .prose-filo h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 1.2em 0 0.5em;
+  }
+  .prose-filo h1 { font-size: 1.6rem }
+  .prose-filo h2 { font-size: 1.3rem }
+  .prose-filo h3 { font-size: 1.1rem }
+  .prose-filo p { margin: 0.7em 0 }
+  .prose-filo ul,
+  .prose-filo ol { margin: 0.7em 0; padding-left: 1.4em }
+  .prose-filo li { margin: 0.2em 0 }
+  .prose-filo ul { list-style: disc }
+  .prose-filo ol { list-style: decimal }
+  .prose-filo a { color: var(--accent-ink); text-decoration: underline }
+  .prose-filo code {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.85em;
+    background: var(--surface-2);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+  .prose-filo pre {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 0.8em 1em;
+    overflow-x: auto;
+    margin: 0.8em 0;
+  }
+  .prose-filo pre code { background: none; padding: 0 }
+  .prose-filo blockquote {
+    border-left: 3px solid var(--border-strong);
+    padding-left: 1em;
+    color: var(--ink-soft);
+    margin: 0.8em 0;
+  }
+  .prose-filo hr { border: 0; border-top: 1px solid var(--border); margin: 1.2em 0 }
+
+  /* Checkerboard behind transparent colors, theme-aware. */
+  .checkerboard {
+    background-image: linear-gradient(45deg, var(--border) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--border) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--border) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--border) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+}
+
+/* Reduced motion: collapse every transition/animation to instant. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

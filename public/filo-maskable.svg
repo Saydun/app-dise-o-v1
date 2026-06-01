@@ -1,0 +1,6 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" fill="#1b1e16"/>
+  <!-- mark kept within the maskable safe zone (centered ~55%) -->
+  <path d="M170 350 L300 180 H348 L218 350 Z" fill="#c6f24e"/>
+  <path d="M170 350 L170 180 H218 L218 350 Z" fill="#f4f6ef"/>
+</svg>
